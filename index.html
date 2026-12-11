@@ -1115,29 +1115,32 @@
         tbody.appendChild(tr);
       };
 
+      // Adiciona GMT-3 na exibicao da cronologia e dos tempos, sem mudar calculos.
+      const withGMT = (value) => `${String(value ?? '-').replace(/\s+GMT-3$/i, '')} GMT-3`;
+
       // Base operational rows
       appendRow(lbl.master, data.master);
       appendRow(lbl.sec, data.secundario);
       appendRow(lbl.causa, data.causa);
       appendRow(lbl.solucao, data.solucao);
-      appendRow(lbl.inicio, data.dtInicio);
-      appendRow(lbl.acionamento, data.dtAcionamento);
-      appendRow(lbl.descartes, data.descartes);
-      appendRow(lbl.fim, data.dtFim);
-      appendRow(lbl.totalFalha, data.totalFalha);
+      appendRow(lbl.inicio, withGMT(data.dtInicio));
+      appendRow(lbl.acionamento, withGMT(data.dtAcionamento));
+      appendRow(lbl.descartes, withGMT(data.descartes));
+      appendRow(lbl.fim, withGMT(data.dtFim));
+      appendRow(lbl.totalFalha, withGMT(data.totalFalha));
 
       // CONDITIONAL SLA OMISSION RULE:
       // If no valid dead time rows were added, ALL SLA rows are omitted completely!
       if (data.tmRows && data.tmRows.length > 0) {
         data.tmRows.forEach((tm) => {
-          appendRow(lbl.tmInicio, tm.inicio);
-          appendRow(lbl.tmFim, tm.fim);
+          appendRow(lbl.tmInicio, withGMT(tm.inicio));
+          appendRow(lbl.tmFim, withGMT(tm.fim));
           appendRow(lbl.tmCausa, tm.causa);
         });
-        appendRow(lbl.tmTotal, data.tmTotal);
+        appendRow(lbl.tmTotal, withGMT(data.tmTotal));
       }
 
-      appendRow(lbl.imputavel, `${data.imputavel} GMT-3`, true);
+      appendRow(lbl.imputavel, withGMT(data.imputavel), true);
     }
   </script>
 
